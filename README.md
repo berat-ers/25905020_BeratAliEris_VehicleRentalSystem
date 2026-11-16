@@ -1,8 +1,8 @@
 # Alers - Vehicle Rental Management System
 
-**Geliştirici:** Berat Ali Eriş – 25905020
-**Ders:** BGY203 / YBS223 Nesne Tabanlı Programlama
-**GitHub:** (repo bağlantısını buraya yazın)
+- **Geliştirici:** Berat Ali Eriş – 25905020
+- **Ders:** BGY203 / YBS223 Nesne Tabanlı Programlama
+- **GitHub:** https://github.com/berat-ers/25905020_BeratAliEris_VehicleRentalSystem
 
 ## Amaç ve Özellikler
 Alers araç kiralama firması için C# / Windows Forms ile geliştirilmiş masaüstü uygulaması:
