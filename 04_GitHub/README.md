@@ -19,6 +19,7 @@ C# 12, .NET 8 (Windows Forms), Visual Studio 2022
 ## Klasör Yapısı
 - `Models/`   : Vehicle (abstract), Sedan, Hatchback, Suv, CommercialVehicle, Customer (abstract), IndividualCustomer, CorporateCustomer, Rental, PromoCode, IRentable, IDiscountable, IExtraService, ExtraService (abstract) -> ChildSeat, AdditionalDriver, FullInsurance, GpsNavigation, enum'lar
 - `Services/` : RentalService (iş mantığı, List<T> koleksiyonları, makbuz üretimi)
+- `Helpers/`  : Validator (girdi doğrulama kuralları), VehicleImages (gömülü fotoğrafları okur)
 - `Forms/`    : MainForm ve modül ekranları (Dashboard, Catalog, Vehicle, Customer, Rent, Return, History)
 - `Images/`   : Araç fotoğrafları (exe içine gömülü kaynak); `Helpers/VehicleImages.cs` okur
 
