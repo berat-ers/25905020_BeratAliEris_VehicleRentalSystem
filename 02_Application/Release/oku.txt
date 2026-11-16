@@ -1,1 +1,1 @@
-Dosya 100mb ve üzeri olduğundan dolayı buraya ekliyemiyorum release kısmından bakabilirsiniz.
+Dosya 100mb ve üzeri olduğundan dolayı buraya ekliyemiyorum releases kısmından bakabilirsiniz.
