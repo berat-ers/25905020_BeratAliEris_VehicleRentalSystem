@@ -20,7 +20,7 @@ Proje, bağımlılıkların en aza indirildiği katmanlı bir yapıda tasarlanm�
 
 ## 🚀 Kurulum ve Çalıştırma
 Uygulama dış bir veritabanı kurulumu gerektirmez. Self-Contained (kendi içinde çalışabilir) `.exe` dosyası olarak paketlenmiştir.
-*   Uygulama ZIP'teki `02_Application/Release/` klasörü içinde olması gerekiyor ama 100mb üzeri olduğu için ekliyemiyorum o yüzden sağdan release kısmından bakabilirsiniz.
+*   Uygulama ZIP'teki `02_Application/Release/` klasörü içinde olması gerekiyor ama 100mb üzeri olduğu için ekliyemiyorum o yüzden sağdan releases kısmından bakabilirsiniz.
 
 ---
 
