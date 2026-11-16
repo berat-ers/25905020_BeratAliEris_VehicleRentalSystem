@@ -60,18 +60,16 @@ Kiralama bitiş tarihinin, başlangıç tarihinden öncesine seçilmesi gibi man
 Sadece aktif kiralamaların listelendiği iade ekranı. Teslim tarihi aşıldığında sistem gecikilen gün sayısını tespit ederek günlük ücretin belirli bir oranı kadar ek ceza hesaplar. İade tamamlandığında C# `System.IO` kütüphanesi kullanılarak `.txt` formatında makbuz dökümü otomatik olarak yerel diske kaydedilir.
 ![Aktif Kiralamalar](03_Report/Screenshots/12.png)
 ![Gecikme Cezası](03_Report/Screenshots/13.png)
-![İade Tamamlandı](03_Report/Screenshots/14.png)
-![Makbuz Çıktısı](03_Report/Screenshots/17.png)
+![Makbuz Çıktısı](03_Report/Screenshots/16.png)
 
 ### 8. Kiralama Geçmişi (Sistem Logları)
 Sistemde gerçekleşen kiralama operasyonlarının (Aktif veya Tamamlandı) kronolojik olarak listelendiği geçmiş izleme modülü.
-![Aktif Loglar](03_Report/Screenshots/15.png)
-![Tamamlanan Loglar](03_Report/Screenshots/16.png)
+![Aktif Loglar](03_Report/Screenshots/14.png)
+![Tamamlanan Loglar](03_Report/Screenshots/15.png)
 
 ### 9. İlişkisel Veri Koruması (Cascade Delete Engeli)
 Üzerinde aktif kiralama işlemi bulunan bir aracın veya müşterinin yanlışlıkla silinmesini engelleyerek sistemin hata vermesini ve veri tutarsızlığını önleyen güvenlik mekanizması.
-![Veri Koruması](03_Report/Screenshots/18.png)
-
+![Veri Koruması](03_Report/Screenshots/17.png)
 ---
 
 👤 **Geliştirici:** Berat Ali Eriş (25905020)  
