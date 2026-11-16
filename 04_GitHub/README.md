@@ -1,46 +1,78 @@
-# Alers - Vehicle Rental Management System
+# 🚗 Vehicle Rental Management System (Araç Kiralama Sistemi)
 
-- **Geliştirici:** Berat Ali Eriş – 25905020
-- **Ders:** BGY203 / YBS223 Nesne Tabanlı Programlama
-- **GitHub:** https://github.com/berat-ers/25905020_BeratAliEris_VehicleRentalSystem
+Bu proje, C# ve Nesne Tabanlı Programlama (OOP) prensipleri kullanılarak geliştirilmiş, rent-a-car işletmelerinin araç, müşteri ve kiralama operasyonlarını dijital ortamda yönetmesini sağlayan otomatize edilmiş bir masaüstü yazılımıdır. 
 
-## Amaç ve Özellikler
-Alers araç kiralama firması için C# / Windows Forms ile geliştirilmiş masaüstü uygulaması:
-araç ve müşteri yönetimi (ekle/listele/güncelle/sil), kiralama, iade, dashboard (toplam gelir dahil), kiralama geçmişi ve fotoğraflı araç kataloğu
-(arama kutusu, tür/yakıt/vites/fiyat filtreleri ve sıralama; LINQ ile).
+Proje, veritabanı bağımlılığı olmadan bellek (RAM) üzerinde Generic yapılar (`List<T>`) kullanarak veri tutmakta, iş mantığı (Business Logic) denetimleri yapmakta, dinamik fatura hesaplamaları yürütmekte ve işletme istatistiklerini anlık olarak sunmaktadır.
 
-## Teknoloji
-C# 12, .NET 8 (Windows Forms), Visual Studio 2022
+## ⚙️ Kullanılan Teknolojiler ve Geliştirme Ortamı
+*   **Programlama Dili:** C# 12.0
+*   **Arayüz Teknolojisi:** Windows Forms (WinForms)
+*   **Platform / Mimari:** .NET 8.0 (Self-Contained)
+*   **IDE:** Microsoft Visual Studio 2022
+*   **Versiyon Kontrol Sistemi:** Git & GitHub
 
-## Çalıştırma
-1. `01_SourceCode/VehicleRentalSystem.sln` dosyasını Visual Studio 2022 ile açın.
-2. F5 ile çalıştırın (Release çıktısı: `02_Application/Release`).
+## 🧠 OOP (Nesne Tabanlı Programlama) İlkelerinin Uygulanması
+Proje, bağımlılıkların en aza indirildiği katmanlı bir yapıda tasarlanmıştır:
+*   **Kapsülleme (Encapsulation):** Tüm sınıf özellikleri `private` alanlar olarak korunmuş ve `get/set` property'leri üzerinden veri doğrulaması (örneğin telefon numarası formatı veya negatif fiyat engeli) yapılarak dışarı açılmıştır.
+*   **Kalıtım (Inheritance):** `Vehicle` soyut sınıfından `Car`, `SUV` gibi alt sınıflar; `Customer` temel sınıfından `IndividualCustomer` ve `CorporateCustomer` sınıfları türetilerek DRY (Don't Repeat Yourself) prensibi sağlanmıştır.
+*   **Çok Biçimlilik (Polymorphism):** Kiralama bedeli hesaplamalarında ve indirim oranlarında (`CalculateRentalPrice` vb.) `virtual` ve `override` metotlar kullanılarak dinamik davranışlar elde edilmiştir.
+*   **Soyutlama (Abstraction):** Sadece şablon görevi gören sınıflar `abstract` olarak işaretlenmiş, ortak davranışlar interface (`IRentable`) üzerinden sözleşmeye bağlanmıştır.
 
-## Klasör Yapısı
-- `Models/`   : Vehicle (abstract), Sedan, Hatchback, Suv, CommercialVehicle, Customer (abstract), IndividualCustomer, CorporateCustomer, Rental, PromoCode, IRentable, IDiscountable, IExtraService, ExtraService (abstract) -> ChildSeat, AdditionalDriver, FullInsurance, GpsNavigation, enum'lar
-- `Services/` : RentalService (iş mantığı, List<T> koleksiyonları, makbuz üretimi)
-- `Helpers/`  : Validator (girdi doğrulama kuralları), VehicleImages (gömülü fotoğrafları okur)
-- `Forms/`    : MainForm ve modül ekranları (Dashboard, Catalog, Vehicle, Customer, Rent, Return, History)
-- `Images/`   : Araç fotoğrafları (exe içine gömülü kaynak); `Helpers/VehicleImages.cs` okur
+## 🚀 Kurulum ve Çalıştırma
+Uygulama dış bir veritabanı kurulumu gerektirmez. Self-Contained (kendi içinde çalışabilir) `.exe` dosyası olarak paketlenmiştir.
+*   Uygulama ZIP'teki `02_Application/Release/` klasörü içindedir.
+*   Çalıştırmak için klasör içindeki **`VehicleRentalSystem.exe` dosyasına çift tıklayın.**
 
-## OOP Özeti
-- Kapsülleme: private alanlar + doğrulamalı property'ler
-- Kalıtım: Vehicle -> Sedan, Hatchback, Suv, CommercialVehicle; Customer -> IndividualCustomer, CorporateCustomer
-- Çok biçimlilik: CalculateRentalPrice override (Sedan: 7+ gün %10 indirim, Hatchback: 5+ gün %5 indirim, SUV: %20 arazi sigortası, Ticari: %10 KDV); müşteri indirimi DiscountRate ile
-- Gecikme: iade tarihi bitişten sonraysa gecikilen gün x günlük ücret x %150 ek ücret (Rental.Complete); makbuza işlenir
-- Ekstra hizmetler: abstract ExtraService.CalculateCost her hizmette farklı (günlük / tek sefer / 7+ gün indirimli); promosyon kodu IDiscountable uygular; fiyat özeti Rental sınıfıyla hesaplanır
-- Soyutlama: abstract Vehicle/Customer + abstract üyeler + IRentable ve IDiscountable interface'leri
-- Enum: VehicleStatus, RentalStatus, FuelType, TransmissionType
-- System.IO: iade sonrası Receipts klasörüne .txt makbuz
+---
 
-## Girdi Doğrulama Kuralları
-- Ad / Soyad: yalnızca harf (2-30 karakter), rakam girilemez
-- Telefon: yalnızca rakam, 11 haneli ve 05 ile başlar
-- Ehliyet No: 6-12 karakter, harf ve rakam; aynı numara iki müşteriye verilemez
-- Plaka: Türkiye plaka biçimi (örn. 34 ABC 123); aynı plaka iki kez eklenemez
-- Üretim yılı, günlük ücret (0 < ücret <= 100.000), kapı/koltuk/yük kapasitesi aralık kontrolü
-- Kiralama: başlangıç bugünden önce olamaz, bitiş başlangıçtan önce olamaz, en fazla 365 gün
-- Beklenmeyen hatalar uygulamayı kapatmaz; kullanıcıya mesaj gösterilir (errors.log'a yazılır)
+## 📸 Ekran Görüntüleri ve Modül Açıklamaları
 
-## Ekran Görüntüleri
-Raporda (03_Report) yer almaktadır.
+### 1. Ana Sayfa (Dashboard)
+Sistemin genel durumunu özetleyen dinamik kontrol paneli. Toplam araç, müsait araç, kiradaki araç, toplam müşteri, aktif kiralama ve toplam gelir metrikleri bellek üzerindeki listelerden okunarak anlık hesaplanmaktadır.
+![Ana Sayfa](03_Report/Screenshots/1.png)
+
+### 2. Araç Kataloğu ve Dinamik Filtreleme
+Araçların teknik özellikleri ve kiralama bedelleriyle listelendiği katalog ekranı. Kullanıcı deneyimini hızlandıran, araç kasa tipi (SUV) ve müsaitlik durumuna göre eşzamanlı çalışan filtreleme mekanizması kullanılmıştır.
+![Araç Kataloğu](03_Report/Screenshots/2.png)
+![Filtreleme](03_Report/Screenshots/3.png)
+
+### 3. Araç Yönetimi (CRUD Modülü) ve Veri Bütünlüğü
+Ekle/Sil/Güncelle (CRUD) işlemlerinin yürütüldüğü yönetim ekranı. DataGridView üzerinden seçilen nesne form alanlarına (Data Binding) yansıtılır. Aynı plakanın tekrar girilmesi engellenerek (Data Integrity) sistem bütünlüğü korunur.
+![Araç Yönetimi](03_Report/Screenshots/4.png)
+![Plaka Hatası](03_Report/Screenshots/5.png)
+
+### 4. Müşteri Yönetimi ve Kapsülleme
+Müşteri kayıt ekranında Çok Biçimlilik (Polymorphism) kullanılarak müşteri tipine göre indirim oranları (Kurumsal için %10) belirlenir. Telefon numarası gibi format gerektiren alanlar Encapsulation kuralları ile set bloğunda doğrulanır.
+![Müşteri Yönetimi](03_Report/Screenshots/6.png)
+![Telefon Hatası](03_Report/Screenshots/7.png)
+
+### 5. Araç Kiralama, Ekstralar ve Promosyonlar
+Seçilen müşteri, müsait araç ve ekstra donanımlara (Çocuk koltuğu, Kasko vb.) göre override edilmiş metotlarla anlık fiyat hesaplaması yapılır. Sisteme tanımlı promosyon kodları (örn. ALERS10) toplam faturaya net indirim olarak yansır.
+![Kiralama](03_Report/Screenshots/8.png)
+![Promosyon](03_Report/Screenshots/9.png)
+
+### 6. Mantıksal Hata Kontrolü (Business Logic)
+Kiralama bitiş tarihinin, başlangıç tarihinden öncesine seçilmesi gibi mantıksal hatalar anında yakalanır ve kullanıcı Exception (Hata) mesajıyla uyarılır.
+![Tarih Hatası](03_Report/Screenshots/10.png)
+![Kiralama Başarılı](03_Report/Screenshots/11.png)
+
+### 7. Araç İade, Gecikme Ücreti ve Makbuz Üretimi
+Sadece aktif kiralamaların listelendiği iade ekranı. Teslim tarihi aşıldığında sistem gecikilen gün sayısını tespit ederek günlük ücretin belirli bir oranı kadar ek ceza hesaplar. İade tamamlandığında C# `System.IO` kütüphanesi kullanılarak `.txt` formatında makbuz dökümü otomatik olarak yerel diske kaydedilir.
+![Aktif Kiralamalar](03_Report/Screenshots/12.png)
+![Gecikme Cezası](03_Report/Screenshots/13.png)
+![İade Tamamlandı](03_Report/Screenshots/14.png)
+![Makbuz Çıktısı](03_Report/Screenshots/17.png)
+
+### 8. Kiralama Geçmişi (Sistem Logları)
+Sistemde gerçekleşen kiralama operasyonlarının (Aktif veya Tamamlandı) kronolojik olarak listelendiği geçmiş izleme modülü.
+![Aktif Loglar](03_Report/Screenshots/15.png)
+![Tamamlanan Loglar](03_Report/Screenshots/16.png)
+
+### 9. İlişkisel Veri Koruması (Cascade Delete Engeli)
+Üzerinde aktif kiralama işlemi bulunan bir aracın veya müşterinin yanlışlıkla silinmesini engelleyerek sistemin hata vermesini ve veri tutarsızlığını önleyen güvenlik mekanizması.
+![Veri Koruması](03_Report/Screenshots/18.png)
+
+---
+
+👤 **Geliştirici:** Berat Ali Eriş (25905020)  
+🎓 **Ders:** BGY203/YBS223 Nesne Tabanlı Programlama

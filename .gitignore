@@ -4,3 +4,4 @@ obj/
 *.user
 Receipts/
 errors.log
+02_Application/Release/
