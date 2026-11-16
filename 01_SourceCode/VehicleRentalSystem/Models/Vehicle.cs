@@ -1,3 +1,5 @@
+using VehicleRentalSystem.Helpers;
+
 namespace VehicleRentalSystem.Models;
 
 /// <summary>
@@ -11,8 +13,10 @@ public abstract class Vehicle : IRentable
     private string _model;
     private int _year;
     private decimal _dailyPrice;
+    private string _imageKey;
 
-    protected Vehicle(int id, string plate, string brand, string model, int year, decimal dailyPrice)
+    protected Vehicle(int id, string plate, string brand, string model, int year,
+                      decimal dailyPrice, FuelType fuel, TransmissionType transmission)
     {
         Id = id;
         Plate = plate;
@@ -20,19 +24,23 @@ public abstract class Vehicle : IRentable
         Model = model;
         Year = year;
         DailyPrice = dailyPrice;
+        Fuel = fuel;
+        Transmission = transmission;
         Status = VehicleStatus.Musait;
     }
 
     public int Id { get; }
     public VehicleStatus Status { get; private set; }
+    public FuelType Fuel { get; set; }
+    public TransmissionType Transmission { get; set; }
 
     public string Plate
     {
         get => _plate;
         set
         {
-            if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Plaka boş olamaz.");
-            _plate = value.Trim().ToUpperInvariant();
+            Validator.Check(Validator.PlateError(value));
+            _plate = Validator.NormalizePlate(value);
         }
     }
 
@@ -41,7 +49,7 @@ public abstract class Vehicle : IRentable
         get => _brand;
         set
         {
-            if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Marka boş olamaz.");
+            Validator.Check(Validator.TextError(value, "Marka", true));
             _brand = value.Trim();
         }
     }
@@ -51,7 +59,7 @@ public abstract class Vehicle : IRentable
         get => _model;
         set
         {
-            if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Model boş olamaz.");
+            Validator.Check(Validator.TextError(value, "Model"));
             _model = value.Trim();
         }
     }
@@ -61,8 +69,7 @@ public abstract class Vehicle : IRentable
         get => _year;
         set
         {
-            if (value < 1980 || value > DateTime.Now.Year + 1)
-                throw new ArgumentException("Üretim yılı geçersiz.");
+            Validator.Check(Validator.YearError(value));
             _year = value;
         }
     }
@@ -72,8 +79,20 @@ public abstract class Vehicle : IRentable
         get => _dailyPrice;
         set
         {
-            if (value <= 0) throw new ArgumentException("Günlük kira ücreti sıfırdan büyük olmalıdır.");
+            Validator.Check(Validator.PriceError(value));
             _dailyPrice = value;
+        }
+    }
+
+    /// <summary>Araç fotoğrafının anahtarı (Images klasöründeki dosya adı). Boş olabilir.</summary>
+    public string ImageKey
+    {
+        get => _imageKey;
+        set
+        {
+            string k = (value ?? "").Trim().ToLowerInvariant();
+            if (!VehicleImages.IsValidKey(k)) throw new ArgumentException("Geçersiz araç fotoğrafı.");
+            _imageKey = k.Length == 0 ? null : k;
         }
     }
 
@@ -82,6 +101,9 @@ public abstract class Vehicle : IRentable
 
     /// <summary>Araç türünün görünen adı (alt sınıf belirler).</summary>
     public abstract string VehicleType { get; }
+
+    /// <summary>Türe özgü bilgi metni (ör. "4 kapı"). Alt sınıf belirler.</summary>
+    public abstract string ExtraInfo { get; }
 
     /// <summary>Çok biçimlilik: ücret hesabı araç türüne göre değişir.</summary>
     public abstract decimal CalculateRentalPrice(int days);

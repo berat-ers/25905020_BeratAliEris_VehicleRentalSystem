@@ -1,12 +1,13 @@
 namespace VehicleRentalSystem.Models;
 
-/// <summary>Kalıtım: Vehicle'dan türeyen otomobil sınıfı. 7+ gün kiralamada %10 indirim uygular.</summary>
-public class Car : Vehicle
+/// <summary>Kalıtım: Sedan. 7 gün ve üzeri kiralamada %10 indirim uygular.</summary>
+public class Sedan : Vehicle
 {
     private int _doorCount;
 
-    public Car(int id, string plate, string brand, string model, int year, decimal dailyPrice, int doorCount)
-        : base(id, plate, brand, model, year, dailyPrice)
+    public Sedan(int id, string plate, string brand, string model, int year, decimal dailyPrice,
+                 FuelType fuel, TransmissionType transmission, int doorCount)
+        : base(id, plate, brand, model, year, dailyPrice, fuel, transmission)
     {
         DoorCount = doorCount;
     }
@@ -21,7 +22,8 @@ public class Car : Vehicle
         }
     }
 
-    public override string VehicleType => "Otomobil";
+    public override string VehicleType => "Sedan";
+    public override string ExtraInfo => $"{DoorCount} kapı";
 
     public override decimal CalculateRentalPrice(int days)
     {

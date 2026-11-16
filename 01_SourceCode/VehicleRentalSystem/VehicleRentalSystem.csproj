@@ -5,7 +5,12 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
+    <ApplicationHighDpiMode>DpiUnaware</ApplicationHighDpiMode>
     <RootNamespace>VehicleRentalSystem</RootNamespace>
     <AssemblyName>VehicleRentalSystem</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Araç fotoğrafları exe'nin içine gömülür; ayrı dosya eksik kalıp hata vermez. -->
+    <EmbeddedResource Include="Images\*.jpg" />
+  </ItemGroup>
 </Project>
