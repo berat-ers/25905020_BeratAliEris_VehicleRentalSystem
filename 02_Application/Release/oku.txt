@@ -1,1 +1,2 @@
 Dosya 100mb ve üzeri olduğundan dolayı buraya ekliyemiyorum releases kısmından bakabilirsiniz.
+https://github.com/berat-ers/25905020_BeratAliEris_VehicleRentalSystem/releases
