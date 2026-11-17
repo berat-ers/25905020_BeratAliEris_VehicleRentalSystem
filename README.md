@@ -29,7 +29,9 @@ Bu proje, C# ve nesne tabanlı programlama (OOP) ilkeleri kullanılarak gelişti
 - **Soyutlama:** `Vehicle`, `Customer` ve `ExtraService` abstract sınıfları ile `IRentable`, `IDiscountable` ve `IExtraService` arayüzleri kullanılmıştır.
 
 ## 🚀 Projeyi Çalıştırma
-**Hazır uygulama:** `02_Application/Release/VehicleRentalSystem.exe` dosyasına çift tıklayın (kurulum gerekmez, self-contained).
+**Hazır uygulama:** Exe dosyası boyutu (145 MB) nedeniyle repo içinde değil, GitHub Releases bölümündedir:
+https://github.com/berat-ers/25905020_BeratAliEris_VehicleRentalSystem/releases
+Ayrıca ALMS ZIP dosyasında `02_Application/Release/VehicleRentalSystem.exe` olarak bulunmaktadır.
 
 **Kaynak koddan:**
 1. Visual Studio 2022 (".NET desktop development" iş yükü ile) kurulu olmalıdır.
